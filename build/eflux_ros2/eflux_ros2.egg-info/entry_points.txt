@@ -1,0 +1,3 @@
+[console_scripts]
+formation_coordinator = eflux_ros2.formation_coordinator:main
+waypoint_controller = eflux_ros2.waypoint_controller:main

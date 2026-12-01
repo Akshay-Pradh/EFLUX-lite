@@ -1,0 +1,176 @@
+{
+  "scene_summary": "The environment is a 20m x 8m bounded rectangular corridor with travel from x = -9.0 to x = 9.0. It features an initial wide corridor formed by preserve_north and preserve_south (width 1.2m), followed by a massive central obstacle (reconfigure_obstacle) blocking the centerline between x = -1.0 and 1.0 leaving two narrow peripheral passages (width 0.45m each), and a downstream constriction (deform_north and deform_south) forming a central narrow corridor (width 0.45m).",
+  "regions": [
+    {
+      "region_id": 1,
+      "x_start": -10.0,
+      "x_end": -6.0,
+      "obstacle_names": [],
+      "region_type": "open_space",
+      "passages": [
+        {
+          "y_min": -4.0,
+          "y_max": 4.0,
+          "width": 8.0,
+          "center_y": 0.0
+        }
+      ],
+      "nominal_formation_feasible": true,
+      "single_robot_feasible": true,
+      "direct_centerline_blocked": false,
+      "reasoning": "Full 8.0m corridor width available, well exceeding nominal formation width of 0.84m."
+    },
+    {
+      "region_id": 2,
+      "x_start": -6.0,
+      "x_end": -4.0,
+      "obstacle_names": [
+        "preserve_north",
+        "preserve_south"
+      ],
+      "region_type": "wide_corridor",
+      "passages": [
+        {
+          "y_min": -0.6,
+          "y_max": 0.6,
+          "width": 1.2,
+          "center_y": 0.0
+        }
+      ],
+      "nominal_formation_feasible": true,
+      "single_robot_feasible": true,
+      "direct_centerline_blocked": false,
+      "reasoning": "Passage width is 1.2m, which accommodates the nominal side-by-side formation width of 0.84m with sufficient clearance."
+    },
+    {
+      "region_id": 3,
+      "x_start": -4.0,
+      "x_end": -1.0,
+      "obstacle_names": [],
+      "region_type": "open_space",
+      "passages": [
+        {
+          "y_min": -4.0,
+          "y_max": 4.0,
+          "width": 8.0,
+          "center_y": 0.0
+        }
+      ],
+      "nominal_formation_feasible": true,
+      "single_robot_feasible": true,
+      "direct_centerline_blocked": false,
+      "reasoning": "Full 8.0m corridor width reopens after the first constriction, providing space before the central obstacle."
+    },
+    {
+      "region_id": 4,
+      "x_start": -1.0,
+      "x_end": 1.0,
+      "obstacle_names": [
+        "reconfigure_obstacle"
+      ],
+      "region_type": "blocked_centerline",
+      "passages": [
+        {
+          "y_min": 3.55,
+          "y_max": 4.0,
+          "width": 0.45,
+          "center_y": 3.775
+        },
+        {
+          "y_min": -4.0,
+          "y_max": -3.55,
+          "width": 0.45,
+          "center_y": -3.775
+        }
+      ],
+      "nominal_formation_feasible": false,
+      "single_robot_feasible": true,
+      "direct_centerline_blocked": true,
+      "reasoning": "The centerline is blocked from y = -3.55 to y = 3.55 by reconfigure_obstacle. The northern and southern passages are each 0.45m wide, which exceeds the minimum single-robot width requirement of 0.34m, allowing single-robot passage through each branch, but cannot fit the 0.84m nominal formation."
+    },
+    {
+      "region_id": 5,
+      "x_start": 1.0,
+      "x_end": 4.0,
+      "obstacle_names": [],
+      "region_type": "open_space",
+      "passages": [
+        {
+          "y_min": -4.0,
+          "y_max": 4.0,
+          "width": 8.0,
+          "center_y": 0.0
+        }
+      ],
+      "nominal_formation_feasible": true,
+      "single_robot_feasible": true,
+      "direct_centerline_blocked": false,
+      "reasoning": "Full 8.0m corridor width available, suitable for reuniting the split formation."
+    },
+    {
+      "region_id": 6,
+      "x_start": 4.0,
+      "x_end": 6.0,
+      "obstacle_names": [
+        "deform_north",
+        "deform_south"
+      ],
+      "region_type": "narrow_corridor",
+      "passages": [
+        {
+          "y_min": -0.225,
+          "y_max": 0.225,
+          "width": 0.45,
+          "center_y": 0.0
+        }
+      ],
+      "nominal_formation_feasible": false,
+      "single_robot_feasible": true,
+      "direct_centerline_blocked": false,
+      "reasoning": "Central constriction is 0.45m wide along y = 0.0. The nominal side-by-side formation (0.84m) cannot fit, but an individual robot requiring 0.34m can traverse it."
+    },
+    {
+      "region_id": 7,
+      "x_start": 6.0,
+      "x_end": 10.0,
+      "obstacle_names": [],
+      "region_type": "open_space",
+      "passages": [
+        {
+          "y_min": -4.0,
+          "y_max": 4.0,
+          "width": 8.0,
+          "center_y": 0.0
+        }
+      ],
+      "nominal_formation_feasible": true,
+      "single_robot_feasible": true,
+      "direct_centerline_blocked": false,
+      "reasoning": "Full 8.0m corridor width available extending to the goal position at x = 9.0."
+    }
+  ],
+  "transition_zones": [
+    {
+      "x_min": -3.5,
+      "x_max": -1.0,
+      "reasoning": "Open space upstream of the central obstacle suitable for diverging robot trajectories around the northern and southern passages."
+    },
+    {
+      "x_min": 1.0,
+      "x_max": 3.5,
+      "reasoning": "Open space downstream of the central obstacle where robots can converge back to the centerline and transition into single file before the constriction at x = 4.0."
+    },
+    {
+      "x_min": 6.0,
+      "x_max": 8.5,
+      "reasoning": "Open space after the narrow corridor enabling restoration of the nominal side-by-side formation before reaching the goal."
+    }
+  ],
+  "risks": [
+    "Severe lateral separation between robots (over 7m) when splitting around reconfigure_obstacle via north and south passages.",
+    "Very tight boundary clearance in the 0.45m wide passages around reconfigure_obstacle (margin of ~0.055m on each side).",
+    "Tight lateral clearance in the central narrow corridor from x = 4.0 to 6.0 (total width 0.45m vs robot clearance envelope 0.34m).",
+    "Potential collision risk at convergence zone (x in [1.0, 3.5]) as robots rejoin the centerline simultaneously."
+  ],
+  "uncertainties": []
+}

@@ -1,0 +1,18 @@
+[3.620s] Invoking command in '/home/vboxuser/eflux_ws/build/eflux_ros2': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vboxuser/eflux_ws/build/eflux_ros2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vboxuser/eflux_ws/build/eflux_ros2/build --no-deps symlink_data
+[6.463s] running develop
+[8.318s] running egg_info
+[8.356s] writing eflux_ros2.egg-info/PKG-INFO
+[8.367s] writing dependency_links to eflux_ros2.egg-info/dependency_links.txt
+[8.367s] writing entry points to eflux_ros2.egg-info/entry_points.txt
+[8.368s] writing requirements to eflux_ros2.egg-info/requires.txt
+[8.368s] writing top-level names to eflux_ros2.egg-info/top_level.txt
+[8.421s] reading manifest file 'eflux_ros2.egg-info/SOURCES.txt'
+[8.426s] writing manifest file 'eflux_ros2.egg-info/SOURCES.txt'
+[8.485s] running build_ext
+[8.498s] Creating /home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages/eflux-ros2.egg-link (link to .)
+[8.502s] Installing formation_coordinator script to /home/vboxuser/eflux_ws/install/eflux_ros2/lib/eflux_ros2
+[8.503s] Installing waypoint_controller script to /home/vboxuser/eflux_ws/install/eflux_ros2/lib/eflux_ros2
+[8.504s] 
+[8.504s] Installed /home/vboxuser/eflux_ws/build/eflux_ros2
+[8.504s] running symlink_data
+[8.648s] Invoked command in '/home/vboxuser/eflux_ws/build/eflux_ros2' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vboxuser/eflux_ws/build/eflux_ros2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vboxuser/eflux_ws/build/eflux_ros2/build --no-deps symlink_data

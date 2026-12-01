@@ -1,0 +1,18 @@
+running develop
+running egg_info
+writing eflux_ros2.egg-info/PKG-INFO
+writing dependency_links to eflux_ros2.egg-info/dependency_links.txt
+writing entry points to eflux_ros2.egg-info/entry_points.txt
+writing requirements to eflux_ros2.egg-info/requires.txt
+writing top-level names to eflux_ros2.egg-info/top_level.txt
+reading manifest file 'eflux_ros2.egg-info/SOURCES.txt'
+writing manifest file 'eflux_ros2.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages/eflux-ros2.egg-link (link to .)
+Installing formation_coordinator script to /home/vboxuser/eflux_ws/install/eflux_ros2/lib/eflux_ros2
+Installing waypoint_controller script to /home/vboxuser/eflux_ws/install/eflux_ros2/lib/eflux_ros2
+
+Installed /home/vboxuser/eflux_ws/build/eflux_ros2
+running symlink_data
+symbolically linking /home/vboxuser/eflux_ws/build/eflux_ros2/launch/two_robot_swapped.launch.py -> /home/vboxuser/eflux_ws/install/eflux_ros2/share/eflux_ros2/launch
+symbolically linking /home/vboxuser/eflux_ws/build/eflux_ros2/worlds/swapped.sdf -> /home/vboxuser/eflux_ws/install/eflux_ros2/share/eflux_ros2/worlds

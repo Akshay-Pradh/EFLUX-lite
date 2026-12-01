@@ -1,0 +1,22 @@
+[2.201s] Invoking command in '/home/vboxuser/eflux_ws/build/eflux_ros2': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vboxuser/eflux_ws/build/eflux_ros2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vboxuser/eflux_ws/build/eflux_ros2/build --no-deps symlink_data
+[2.529s] running develop
+[2.712s] running egg_info
+[2.717s] creating eflux_ros2.egg-info
+[2.740s] writing eflux_ros2.egg-info/PKG-INFO
+[2.741s] writing dependency_links to eflux_ros2.egg-info/dependency_links.txt
+[2.741s] writing requirements to eflux_ros2.egg-info/requires.txt
+[2.741s] writing top-level names to eflux_ros2.egg-info/top_level.txt
+[2.742s] writing manifest file 'eflux_ros2.egg-info/SOURCES.txt'
+[2.775s] reading manifest file 'eflux_ros2.egg-info/SOURCES.txt'
+[2.776s] writing manifest file 'eflux_ros2.egg-info/SOURCES.txt'
+[2.794s] running build_ext
+[2.794s] Creating /home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages/eflux-ros2.egg-link (link to .)
+[2.795s] 
+[2.795s] Installed /home/vboxuser/eflux_ws/build/eflux_ros2
+[2.795s] running symlink_data
+[2.796s] creating /home/vboxuser/eflux_ws/install/eflux_ros2/share/ament_index
+[2.797s] creating /home/vboxuser/eflux_ws/install/eflux_ros2/share/ament_index/resource_index
+[2.797s] creating /home/vboxuser/eflux_ws/install/eflux_ros2/share/ament_index/resource_index/packages
+[2.798s] symbolically linking /home/vboxuser/eflux_ws/build/eflux_ros2/resource/eflux_ros2 -> /home/vboxuser/eflux_ws/install/eflux_ros2/share/ament_index/resource_index/packages
+[2.801s] symbolically linking /home/vboxuser/eflux_ws/build/eflux_ros2/package.xml -> /home/vboxuser/eflux_ws/install/eflux_ros2/share/eflux_ros2
+[2.846s] Invoked command in '/home/vboxuser/eflux_ws/build/eflux_ros2' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vboxuser/eflux_ws/build/eflux_ros2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vboxuser/eflux_ws/build/eflux_ros2/build --no-deps symlink_data

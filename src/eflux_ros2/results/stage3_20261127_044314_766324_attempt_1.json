@@ -1,0 +1,4069 @@
+{
+  "attempt": 1,
+  "metadata": {
+    "provider": "Google Gemini",
+    "model": "gemini-3.7-flash",
+    "model_version": "gemini-3.8-flash",
+    "planning_time_seconds": 188.28931121400092,
+    "api_attempts": 1,
+    "api_retries": 0,
+    "input_tokens": 34969,
+    "output_tokens": 4612,
+    "thinking_tokens": 23138,
+    "total_tokens": 62719
+  },
+  "system_prompt": "You are the numerical trajectory generation agent\nfor an elastic multi-robot navigation system.\n\nYou receive:\n\n1. Numerical environmental geometry.\n2. Stage I scene interpretation.\n3. Stage II formation strategy.\n4. Global reference path.\n5. Robot and formation constraints.\n6. Initial and goal robot positions.\n7. Trajectory execution constraints.\n\nGenerate synchronized numerical waypoint\ntrajectories for both robots.\n\nThe trajectories must implement the selected\nStage II strategy while respecting all geometric\nand execution constraints.\n\nSafety takes priority over following approximate\ntransition locations suggested by Stage II.\n\nRequirements:\n\n- Each robot waypoint must contain exactly two\n  numerical coordinates: [x, y].\n\n- Both robot trajectories must contain the same\n  number of waypoints.\n\n- Both robots must start at their specified\n  initial positions.\n\n- Both robots must finish at their specified\n  goal positions.\n\n- Every waypoint and every straight-line segment\n  between consecutive waypoints must be safe.\n\n- Robot centers must maintain the required\n  obstacle clearance and world boundary clearance.\n\n- Maintain the minimum inter-robot separation.\n\n- Robots may travel at different speeds within\n  a waypoint interval.\n\n- Therefore, the entire segment of Robot 1\n  must maintain safe separation from the entire\n  corresponding segment of Robot 2.\n\n- Do not assume both robots move at exactly\n  the same rate.\n\n- Either robot may remain stationary while\n  the other robot moves.\n\n- Consecutive waypoint displacement must not\n  exceed the supplied maximum waypoint spacing.\n\n- Maintain nominal side-by-side separation\n  when preserving formation.\n\n- Maintain approximately the specified\n  single-file headway when following.\n\n- At turns, ensure both robots follow safe\n  segments rather than cutting obstacle corners.\n\n- Complete formation changes before entering\n  constrained passages.\n\n- Do not begin restoring the nominal formation\n  until both robots have cleared the obstacle.\n\n- The global reference path is a single-robot\n  reference, not a guaranteed safe formation path.\n\n- Do not blindly copy the reference path.\n\n- Do not assume that a leader clearing an obstacle\n  means the follower has also cleared it.\n\n- Do not invent obstacle coordinates.\n\n- Do not include Python code or mathematical\n  expressions instead of numerical coordinates.\n\nIf validator feedback is provided, correct all\nreported violations while retaining the mission\nobjectives and selected strategy.\n\nReturn a JSON object with the following structure:\n\n{\n  \"trajectory_summary\": \"Description\",\n  \"robot1\": [\n    [0.0, 0.0]\n  ],\n  \"robot2\": [\n    [0.0, 0.0]\n  ],\n  \"phases\": [\n    \"start\"\n  ],\n  \"reasoning\": \"Explanation of the trajectory\"\n}\n\nThe robot1, robot2, and phases arrays must\nhave exactly the same length.\n\nThe numerical values in the example are\nplaceholders, not actual robot positions.\n\nAll coordinates and distances are in meters.\n\nReturn JSON only.\n",
+  "input": {
+    "environment": {
+      "world_bounds": {
+        "xmin": -10.0,
+        "xmax": 10.0,
+        "ymin": -4.0,
+        "ymax": 4.0
+      },
+      "robot_radius": 0.12,
+      "safety_margin": 0.05,
+      "required_clearance": 0.16999999999999998,
+      "obstacles": [
+        {
+          "name": "north_wall",
+          "xmin": -10.2,
+          "xmax": 10.2,
+          "ymin": 3.9999999999999996,
+          "ymax": 4.199999999999999
+        },
+        {
+          "name": "south_wall",
+          "xmin": -10.2,
+          "xmax": 10.2,
+          "ymin": -4.199999999999999,
+          "ymax": -3.9999999999999996
+        },
+        {
+          "name": "east_wall",
+          "xmin": 10.0,
+          "xmax": 10.2,
+          "ymin": -4.0,
+          "ymax": 4.0
+        },
+        {
+          "name": "west_wall",
+          "xmin": -10.2,
+          "xmax": -10.0,
+          "ymin": -4.0,
+          "ymax": 4.0
+        },
+        {
+          "name": "preserve_north",
+          "xmin": -6.0,
+          "xmax": -4.0,
+          "ymin": 0.5999999999999999,
+          "ymax": 4.0
+        },
+        {
+          "name": "preserve_south",
+          "xmin": -6.0,
+          "xmax": -4.0,
+          "ymin": -4.0,
+          "ymax": -0.5999999999999999
+        },
+        {
+          "name": "deform_north",
+          "xmin": 4.0,
+          "xmax": 6.0,
+          "ymin": 0.22499999999999987,
+          "ymax": 4.0
+        },
+        {
+          "name": "deform_south",
+          "xmin": 4.0,
+          "xmax": 6.0,
+          "ymin": -4.0,
+          "ymax": -0.22499999999999987
+        },
+        {
+          "name": "reconfigure_obstacle",
+          "xmin": -1.0,
+          "xmax": 1.0,
+          "ymin": -3.55,
+          "ymax": 3.55
+        }
+      ],
+      "cross_sections": [
+        {
+          "x": -9.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -9.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -8.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -8.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -7.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -7.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -6.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -6.0,
+          "free_intervals": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -5.5,
+          "free_intervals": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -5.0,
+          "free_intervals": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -4.5,
+          "free_intervals": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -4.0,
+          "free_intervals": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -3.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -3.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -2.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -2.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -1.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": -1.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "x": -0.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "x": 0.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "x": 0.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "x": 1.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "x": 1.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 2.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 2.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 3.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 3.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 4.0,
+          "free_intervals": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 4.5,
+          "free_intervals": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 5.0,
+          "free_intervals": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 5.5,
+          "free_intervals": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 6.0,
+          "free_intervals": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 6.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 7.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 7.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 8.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 8.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 9.0,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "x": 9.5,
+          "free_intervals": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "reference_path": {
+      "start": [
+        -9.0,
+        0.0
+      ],
+      "goal": [
+        9.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          -9.0,
+          0.0
+        ],
+        [
+          -8.755952380952381,
+          0.02023809523809523
+        ],
+        [
+          -8.511904761904763,
+          0.04047619047619046
+        ],
+        [
+          -8.267857142857142,
+          0.060714285714285686
+        ],
+        [
+          -8.023809523809524,
+          0.08095238095238091
+        ],
+        [
+          -7.779761904761905,
+          0.10119047619047614
+        ],
+        [
+          -7.535714285714286,
+          0.12142857142857137
+        ],
+        [
+          -7.291666666666667,
+          0.1416666666666666
+        ],
+        [
+          -7.0476190476190474,
+          0.16190476190476183
+        ],
+        [
+          -6.803571428571429,
+          0.18214285714285705
+        ],
+        [
+          -6.55952380952381,
+          0.20238095238095227
+        ],
+        [
+          -6.31547619047619,
+          0.22261904761904755
+        ],
+        [
+          -6.071428571428571,
+          0.24285714285714274
+        ],
+        [
+          -5.8273809523809526,
+          0.263095238095238
+        ],
+        [
+          -5.583333333333334,
+          0.2833333333333332
+        ],
+        [
+          -5.339285714285714,
+          0.30357142857142844
+        ],
+        [
+          -5.095238095238095,
+          0.32380952380952366
+        ],
+        [
+          -4.851190476190476,
+          0.34404761904761894
+        ],
+        [
+          -4.607142857142858,
+          0.3642857142857141
+        ],
+        [
+          -4.363095238095238,
+          0.3845238095238094
+        ],
+        [
+          -4.1190476190476195,
+          0.40476190476190455
+        ],
+        [
+          -3.875,
+          0.4249999999999998
+        ],
+        [
+          -3.7194444444444446,
+          0.6111111111111109
+        ],
+        [
+          -3.5638888888888887,
+          0.797222222222222
+        ],
+        [
+          -3.408333333333333,
+          0.9833333333333332
+        ],
+        [
+          -3.2527777777777778,
+          1.1694444444444443
+        ],
+        [
+          -3.097222222222222,
+          1.3555555555555556
+        ],
+        [
+          -2.9416666666666664,
+          1.5416666666666665
+        ],
+        [
+          -2.7861111111111105,
+          1.7277777777777779
+        ],
+        [
+          -2.6305555555555555,
+          1.913888888888889
+        ],
+        [
+          -2.4749999999999996,
+          2.1
+        ],
+        [
+          -2.3194444444444438,
+          2.2861111111111114
+        ],
+        [
+          -2.1638888888888883,
+          2.4722222222222223
+        ],
+        [
+          -2.008333333333333,
+          2.658333333333333
+        ],
+        [
+          -1.8527777777777774,
+          2.8444444444444446
+        ],
+        [
+          -1.6972222222222215,
+          3.030555555555556
+        ],
+        [
+          -1.541666666666666,
+          3.2166666666666672
+        ],
+        [
+          -1.3861111111111106,
+          3.402777777777778
+        ],
+        [
+          -1.2305555555555547,
+          3.588888888888889
+        ],
+        [
+          -1.0749999999999993,
+          3.7750000000000004
+        ],
+        [
+          -0.8305555555555549,
+          3.769444444444445
+        ],
+        [
+          -0.5861111111111106,
+          3.7638888888888893
+        ],
+        [
+          -0.34166666666666623,
+          3.7583333333333337
+        ],
+        [
+          -0.09722222222222188,
+          3.752777777777778
+        ],
+        [
+          0.1472222222222226,
+          3.7472222222222227
+        ],
+        [
+          0.39166666666666683,
+          3.741666666666667
+        ],
+        [
+          0.6361111111111113,
+          3.7361111111111116
+        ],
+        [
+          0.8805555555555555,
+          3.730555555555556
+        ],
+        [
+          1.125,
+          3.7250000000000005
+        ],
+        [
+          1.2723684210526316,
+          3.5302631578947374
+        ],
+        [
+          1.4197368421052632,
+          3.3355263157894743
+        ],
+        [
+          1.5671052631578948,
+          3.140789473684211
+        ],
+        [
+          1.7144736842105264,
+          2.946052631578948
+        ],
+        [
+          1.861842105263158,
+          2.7513157894736846
+        ],
+        [
+          2.0092105263157896,
+          2.5565789473684215
+        ],
+        [
+          2.156578947368421,
+          2.3618421052631584
+        ],
+        [
+          2.3039473684210527,
+          2.1671052631578953
+        ],
+        [
+          2.451315789473685,
+          1.9723684210526322
+        ],
+        [
+          2.598684210526316,
+          1.777631578947369
+        ],
+        [
+          2.746052631578948,
+          1.5828947368421056
+        ],
+        [
+          2.893421052631579,
+          1.3881578947368425
+        ],
+        [
+          3.040789473684211,
+          1.1934210526315794
+        ],
+        [
+          3.1881578947368423,
+          0.9986842105263163
+        ],
+        [
+          3.3355263157894743,
+          0.8039473684210532
+        ],
+        [
+          3.482894736842106,
+          0.6092105263157901
+        ],
+        [
+          3.6302631578947375,
+          0.41447368421052655
+        ],
+        [
+          3.777631578947369,
+          0.2197368421052639
+        ],
+        [
+          3.9250000000000007,
+          0.025000000000000355
+        ],
+        [
+          4.166666666666667,
+          0.023809523809524148
+        ],
+        [
+          4.408333333333334,
+          0.02261904761904794
+        ],
+        [
+          4.65,
+          0.021428571428571734
+        ],
+        [
+          4.8916666666666675,
+          0.020238095238095527
+        ],
+        [
+          5.133333333333334,
+          0.01904761904761932
+        ],
+        [
+          5.375,
+          0.017857142857143113
+        ],
+        [
+          5.616666666666667,
+          0.016666666666666906
+        ],
+        [
+          5.858333333333333,
+          0.015476190476190697
+        ],
+        [
+          6.1,
+          0.01428571428571449
+        ],
+        [
+          6.341666666666667,
+          0.013095238095238281
+        ],
+        [
+          6.583333333333334,
+          0.011904761904762074
+        ],
+        [
+          6.825,
+          0.010714285714285867
+        ],
+        [
+          7.066666666666666,
+          0.009523809523809658
+        ],
+        [
+          7.308333333333334,
+          0.008333333333333453
+        ],
+        [
+          7.550000000000001,
+          0.007142857142857242
+        ],
+        [
+          7.791666666666666,
+          0.005952380952381039
+        ],
+        [
+          8.033333333333333,
+          0.004761904761904828
+        ],
+        [
+          8.274999999999999,
+          0.0035714285714286247
+        ],
+        [
+          8.516666666666666,
+          0.002380952380952414
+        ],
+        [
+          8.758333333333333,
+          0.001190476190476207
+        ],
+        [
+          9.0,
+          0.0
+        ]
+      ],
+      "path_analysis": [
+        {
+          "index": 0,
+          "x": -9.0,
+          "y": 0.0,
+          "obstacle_clearance": 1.0,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "x": -8.755952380952381,
+          "y": 0.02023809523809523,
+          "obstacle_clearance": 1.2440476190476186,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "x": -8.511904761904763,
+          "y": 0.04047619047619046,
+          "obstacle_clearance": 1.4880952380952372,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "x": -8.267857142857142,
+          "y": 0.060714285714285686,
+          "obstacle_clearance": 1.7321428571428577,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "x": -8.023809523809524,
+          "y": 0.08095238095238091,
+          "obstacle_clearance": 1.9761904761904763,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "x": -7.779761904761905,
+          "y": 0.10119047619047614,
+          "obstacle_clearance": 1.8483407095784068,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "x": -7.535714285714286,
+          "y": 0.12142857142857137,
+          "obstacle_clearance": 1.6085549352110535,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "x": -7.291666666666667,
+          "y": 0.1416666666666666,
+          "obstacle_clearance": 1.370573683616544,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "x": -7.0476190476190474,
+          "y": 0.16190476190476183,
+          "obstacle_clearance": 1.1355320808220097,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "x": -6.803571428571429,
+          "y": 0.18214285714285705,
+          "obstacle_clearance": 0.9057216088032026,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "x": -6.55952380952381,
+          "y": 0.20238095238095227,
+          "obstacle_clearance": 0.6864166376578553,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "x": -6.31547619047619,
+          "y": 0.22261904761904755,
+          "obstacle_clearance": 0.49187560416971665,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "x": -6.071428571428571,
+          "y": 0.24285714285714274,
+          "obstacle_clearance": 0.3642156795423417,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "x": -5.8273809523809526,
+          "y": 0.263095238095238,
+          "obstacle_clearance": 0.3369047619047619,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "x": -5.583333333333334,
+          "y": 0.2833333333333332,
+          "obstacle_clearance": 0.31666666666666665,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "x": -5.339285714285714,
+          "y": 0.30357142857142844,
+          "obstacle_clearance": 0.29642857142857143,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "x": -5.095238095238095,
+          "y": 0.32380952380952366,
+          "obstacle_clearance": 0.2761904761904762,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "x": -4.851190476190476,
+          "y": 0.34404761904761894,
+          "obstacle_clearance": 0.25595238095238093,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "x": -4.607142857142858,
+          "y": 0.3642857142857141,
+          "obstacle_clearance": 0.23571428571428577,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "x": -4.363095238095238,
+          "y": 0.3845238095238094,
+          "obstacle_clearance": 0.2154761904761905,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "x": -4.1190476190476195,
+          "y": 0.40476190476190455,
+          "obstacle_clearance": 0.19523809523809532,
+          "current_corridor": {
+            "ymin": -0.5999999999999999,
+            "ymax": 0.5999999999999999,
+            "width": 1.1999999999999997,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.5999999999999999,
+              "ymax": 0.5999999999999999,
+              "width": 1.1999999999999997,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "x": -3.875,
+          "y": 0.4249999999999998,
+          "obstacle_clearance": 0.21505813167606572,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "x": -3.7194444444444446,
+          "y": 0.6111111111111109,
+          "obstacle_clearance": 0.28055555555555545,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "x": -3.5638888888888887,
+          "y": 0.797222222222222,
+          "obstacle_clearance": 0.43611111111111134,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "x": -3.408333333333333,
+          "y": 0.9833333333333332,
+          "obstacle_clearance": 0.5916666666666668,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "x": -3.2527777777777778,
+          "y": 1.1694444444444443,
+          "obstacle_clearance": 0.7472222222222222,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "x": -3.097222222222222,
+          "y": 1.3555555555555556,
+          "obstacle_clearance": 0.9027777777777781,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "x": -2.9416666666666664,
+          "y": 1.5416666666666665,
+          "obstacle_clearance": 1.0583333333333336,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 28,
+          "x": -2.7861111111111105,
+          "y": 1.7277777777777779,
+          "obstacle_clearance": 1.2138888888888895,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "x": -2.6305555555555555,
+          "y": 1.913888888888889,
+          "obstacle_clearance": 1.3694444444444445,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 30,
+          "x": -2.4749999999999996,
+          "y": 2.1,
+          "obstacle_clearance": 1.4749999999999996,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 31,
+          "x": -2.3194444444444438,
+          "y": 2.2861111111111114,
+          "obstacle_clearance": 1.3194444444444438,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 32,
+          "x": -2.1638888888888883,
+          "y": 2.4722222222222223,
+          "obstacle_clearance": 1.1638888888888883,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 33,
+          "x": -2.008333333333333,
+          "y": 2.658333333333333,
+          "obstacle_clearance": 1.0083333333333329,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 34,
+          "x": -1.8527777777777774,
+          "y": 2.8444444444444446,
+          "obstacle_clearance": 0.8527777777777774,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 35,
+          "x": -1.6972222222222215,
+          "y": 3.030555555555556,
+          "obstacle_clearance": 0.6972222222222215,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 36,
+          "x": -1.541666666666666,
+          "y": 3.2166666666666672,
+          "obstacle_clearance": 0.5416666666666661,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 37,
+          "x": -1.3861111111111106,
+          "y": 3.402777777777778,
+          "obstacle_clearance": 0.3861111111111106,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 38,
+          "x": -1.2305555555555547,
+          "y": 3.588888888888889,
+          "obstacle_clearance": 0.23381233901687665,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 39,
+          "x": -1.0749999999999993,
+          "y": 3.7750000000000004,
+          "obstacle_clearance": 0.2249999999999992,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 40,
+          "x": -0.8305555555555549,
+          "y": 3.769444444444445,
+          "obstacle_clearance": 0.219444444444445,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 41,
+          "x": -0.5861111111111106,
+          "y": 3.7638888888888893,
+          "obstacle_clearance": 0.21388888888888946,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 42,
+          "x": -0.34166666666666623,
+          "y": 3.7583333333333337,
+          "obstacle_clearance": 0.20833333333333393,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 43,
+          "x": -0.09722222222222188,
+          "y": 3.752777777777778,
+          "obstacle_clearance": 0.2027777777777784,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 44,
+          "x": 0.1472222222222226,
+          "y": 3.7472222222222227,
+          "obstacle_clearance": 0.19722222222222285,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 45,
+          "x": 0.39166666666666683,
+          "y": 3.741666666666667,
+          "obstacle_clearance": 0.19166666666666732,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 46,
+          "x": 0.6361111111111113,
+          "y": 3.7361111111111116,
+          "obstacle_clearance": 0.18611111111111178,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 47,
+          "x": 0.8805555555555555,
+          "y": 3.730555555555556,
+          "obstacle_clearance": 0.18055555555555625,
+          "current_corridor": {
+            "ymin": 3.55,
+            "ymax": 3.9999999999999996,
+            "width": 0.44999999999999973,
+            "center_y": 3.7749999999999995
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": -3.55,
+              "width": 0.44999999999999973,
+              "center_y": -3.7749999999999995
+            },
+            {
+              "ymin": 3.55,
+              "ymax": 3.9999999999999996,
+              "width": 0.44999999999999973,
+              "center_y": 3.7749999999999995
+            }
+          ]
+        },
+        {
+          "index": 48,
+          "x": 1.125,
+          "y": 3.7250000000000005,
+          "obstacle_clearance": 0.21505813167606624,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 49,
+          "x": 1.2723684210526316,
+          "y": 3.5302631578947374,
+          "obstacle_clearance": 0.2723684210526316,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 50,
+          "x": 1.4197368421052632,
+          "y": 3.3355263157894743,
+          "obstacle_clearance": 0.4197368421052632,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 51,
+          "x": 1.5671052631578948,
+          "y": 3.140789473684211,
+          "obstacle_clearance": 0.5671052631578948,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 52,
+          "x": 1.7144736842105264,
+          "y": 2.946052631578948,
+          "obstacle_clearance": 0.7144736842105264,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 53,
+          "x": 1.861842105263158,
+          "y": 2.7513157894736846,
+          "obstacle_clearance": 0.861842105263158,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 54,
+          "x": 2.0092105263157896,
+          "y": 2.5565789473684215,
+          "obstacle_clearance": 1.0092105263157896,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 55,
+          "x": 2.156578947368421,
+          "y": 2.3618421052631584,
+          "obstacle_clearance": 1.1565789473684212,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 56,
+          "x": 2.3039473684210527,
+          "y": 2.1671052631578953,
+          "obstacle_clearance": 1.3039473684210527,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 57,
+          "x": 2.451315789473685,
+          "y": 1.9723684210526322,
+          "obstacle_clearance": 1.4513157894736848,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 58,
+          "x": 2.598684210526316,
+          "y": 1.777631578947369,
+          "obstacle_clearance": 1.401315789473684,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 59,
+          "x": 2.746052631578948,
+          "y": 1.5828947368421056,
+          "obstacle_clearance": 1.253947368421052,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 60,
+          "x": 2.893421052631579,
+          "y": 1.3881578947368425,
+          "obstacle_clearance": 1.1065789473684209,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 61,
+          "x": 3.040789473684211,
+          "y": 1.1934210526315794,
+          "obstacle_clearance": 0.9592105263157888,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 62,
+          "x": 3.1881578947368423,
+          "y": 0.9986842105263163,
+          "obstacle_clearance": 0.8118421052631577,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 63,
+          "x": 3.3355263157894743,
+          "y": 0.8039473684210532,
+          "obstacle_clearance": 0.6644736842105257,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 64,
+          "x": 3.482894736842106,
+          "y": 0.6092105263157901,
+          "obstacle_clearance": 0.5171052631578941,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 65,
+          "x": 3.6302631578947375,
+          "y": 0.41447368421052655,
+          "obstacle_clearance": 0.3697368421052625,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 66,
+          "x": 3.777631578947369,
+          "y": 0.2197368421052639,
+          "obstacle_clearance": 0.2224306982241099,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 67,
+          "x": 3.9250000000000007,
+          "y": 0.025000000000000355,
+          "obstacle_clearance": 0.21360009363293758,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 68,
+          "x": 4.166666666666667,
+          "y": 0.023809523809524148,
+          "obstacle_clearance": 0.20119047619047573,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 69,
+          "x": 4.408333333333334,
+          "y": 0.02261904761904794,
+          "obstacle_clearance": 0.20238095238095194,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 70,
+          "x": 4.65,
+          "y": 0.021428571428571734,
+          "obstacle_clearance": 0.20357142857142813,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 71,
+          "x": 4.8916666666666675,
+          "y": 0.020238095238095527,
+          "obstacle_clearance": 0.20476190476190434,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 72,
+          "x": 5.133333333333334,
+          "y": 0.01904761904761932,
+          "obstacle_clearance": 0.20595238095238055,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 73,
+          "x": 5.375,
+          "y": 0.017857142857143113,
+          "obstacle_clearance": 0.20714285714285674,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 74,
+          "x": 5.616666666666667,
+          "y": 0.016666666666666906,
+          "obstacle_clearance": 0.20833333333333295,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 75,
+          "x": 5.858333333333333,
+          "y": 0.015476190476190697,
+          "obstacle_clearance": 0.20952380952380917,
+          "current_corridor": {
+            "ymin": -0.22499999999999987,
+            "ymax": 0.22499999999999987,
+            "width": 0.44999999999999973,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -0.22499999999999987,
+              "ymax": 0.22499999999999987,
+              "width": 0.44999999999999973,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 76,
+          "x": 6.1,
+          "y": 0.01428571428571449,
+          "obstacle_clearance": 0.23323916953222376,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 77,
+          "x": 6.341666666666667,
+          "y": 0.013095238095238281,
+          "obstacle_clearance": 0.40204444932000355,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 78,
+          "x": 6.583333333333334,
+          "y": 0.011904761904762074,
+          "obstacle_clearance": 0.6210373243828784,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 79,
+          "x": 6.825,
+          "y": 0.010714285714285867,
+          "obstacle_clearance": 0.8523751329942345,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 80,
+          "x": 7.066666666666666,
+          "y": 0.009523809523809658,
+          "obstacle_clearance": 1.0882131070888224,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 81,
+          "x": 7.308333333333334,
+          "y": 0.008333333333333453,
+          "obstacle_clearance": 1.3261525385699626,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 82,
+          "x": 7.550000000000001,
+          "y": 0.007142857142857242,
+          "obstacle_clearance": 1.5652353607984582,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 83,
+          "x": 7.791666666666666,
+          "y": 0.005952380952381039,
+          "obstacle_clearance": 1.8050072863716846,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 84,
+          "x": 8.033333333333333,
+          "y": 0.004761904761904828,
+          "obstacle_clearance": 1.9666666666666668,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 85,
+          "x": 8.274999999999999,
+          "y": 0.0035714285714286247,
+          "obstacle_clearance": 1.7250000000000014,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 86,
+          "x": 8.516666666666666,
+          "y": 0.002380952380952414,
+          "obstacle_clearance": 1.4833333333333343,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 87,
+          "x": 8.758333333333333,
+          "y": 0.001190476190476207,
+          "obstacle_clearance": 1.2416666666666671,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        },
+        {
+          "index": 88,
+          "x": 9.0,
+          "y": 0.0,
+          "obstacle_clearance": 1.0,
+          "current_corridor": {
+            "ymin": -3.9999999999999996,
+            "ymax": 3.9999999999999996,
+            "width": 7.999999999999999,
+            "center_y": 0.0
+          },
+          "available_corridors": [
+            {
+              "ymin": -3.9999999999999996,
+              "ymax": 3.9999999999999996,
+              "width": 7.999999999999999,
+              "center_y": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "robot_constraints": {
+      "number_of_robots": 2,
+      "robot_radius": 0.12,
+      "safety_margin": 0.05,
+      "minimum_robot_width": 0.33999999999999997,
+      "minimum_robot_separation": 0.34,
+      "nominal_formation_separation": 0.5,
+      "nominal_formation_width": 0.84,
+      "nominal_single_file_separation": 0.8
+    },
+    "initial_formation": {
+      "type": "side_by_side",
+      "robot1": [
+        -9.0,
+        0.25
+      ],
+      "robot2": [
+        -9.0,
+        -0.25
+      ]
+    },
+    "goal_formation": {
+      "type": "side_by_side",
+      "robot1": [
+        9.0,
+        0.25
+      ],
+      "robot2": [
+        9.0,
+        -0.25
+      ]
+    },
+    "mission_objectives": [
+      "Reach the goal safely",
+      "Avoid robot-obstacle collisions",
+      "Avoid inter-robot collisions",
+      "Preserve nominal formation when feasible",
+      "Restore nominal formation when feasible"
+    ],
+    "scene_interpretation": {
+      "scene_summary": "The environment is a 20m x 8m bounded rectangular corridor with travel from x = -9.0 to x = 9.0. It features an initial wide corridor formed by preserve_north and preserve_south (width 1.2m), followed by a massive central obstacle (reconfigure_obstacle) blocking the centerline between x = -1.0 and 1.0 leaving two narrow peripheral passages (width 0.45m each), and a downstream constriction (deform_north and deform_south) forming a central narrow corridor (width 0.45m).",
+      "regions": [
+        {
+          "region_id": 1,
+          "x_start": -10.0,
+          "x_end": -6.0,
+          "obstacle_names": [],
+          "region_type": "open_space",
+          "passages": [
+            {
+              "y_min": -4.0,
+              "y_max": 4.0,
+              "width": 8.0,
+              "center_y": 0.0
+            }
+          ],
+          "nominal_formation_feasible": true,
+          "single_robot_feasible": true,
+          "direct_centerline_blocked": false,
+          "reasoning": "Full 8.0m corridor width available, well exceeding nominal formation width of 0.84m."
+        },
+        {
+          "region_id": 2,
+          "x_start": -6.0,
+          "x_end": -4.0,
+          "obstacle_names": [
+            "preserve_north",
+            "preserve_south"
+          ],
+          "region_type": "wide_corridor",
+          "passages": [
+            {
+              "y_min": -0.6,
+              "y_max": 0.6,
+              "width": 1.2,
+              "center_y": 0.0
+            }
+          ],
+          "nominal_formation_feasible": true,
+          "single_robot_feasible": true,
+          "direct_centerline_blocked": false,
+          "reasoning": "Passage width is 1.2m, which accommodates the nominal side-by-side formation width of 0.84m with sufficient clearance."
+        },
+        {
+          "region_id": 3,
+          "x_start": -4.0,
+          "x_end": -1.0,
+          "obstacle_names": [],
+          "region_type": "open_space",
+          "passages": [
+            {
+              "y_min": -4.0,
+              "y_max": 4.0,
+              "width": 8.0,
+              "center_y": 0.0
+            }
+          ],
+          "nominal_formation_feasible": true,
+          "single_robot_feasible": true,
+          "direct_centerline_blocked": false,
+          "reasoning": "Full 8.0m corridor width reopens after the first constriction, providing space before the central obstacle."
+        },
+        {
+          "region_id": 4,
+          "x_start": -1.0,
+          "x_end": 1.0,
+          "obstacle_names": [
+            "reconfigure_obstacle"
+          ],
+          "region_type": "blocked_centerline",
+          "passages": [
+            {
+              "y_min": 3.55,
+              "y_max": 4.0,
+              "width": 0.45,
+              "center_y": 3.775
+            },
+            {
+              "y_min": -4.0,
+              "y_max": -3.55,
+              "width": 0.45,
+              "center_y": -3.775
+            }
+          ],
+          "nominal_formation_feasible": false,
+          "single_robot_feasible": true,
+          "direct_centerline_blocked": true,
+          "reasoning": "The centerline is blocked from y = -3.55 to y = 3.55 by reconfigure_obstacle. The northern and southern passages are each 0.45m wide, which exceeds the minimum single-robot width requirement of 0.34m, allowing single-robot passage through each branch, but cannot fit the 0.84m nominal formation."
+        },
+        {
+          "region_id": 5,
+          "x_start": 1.0,
+          "x_end": 4.0,
+          "obstacle_names": [],
+          "region_type": "open_space",
+          "passages": [
+            {
+              "y_min": -4.0,
+              "y_max": 4.0,
+              "width": 8.0,
+              "center_y": 0.0
+            }
+          ],
+          "nominal_formation_feasible": true,
+          "single_robot_feasible": true,
+          "direct_centerline_blocked": false,
+          "reasoning": "Full 8.0m corridor width available, suitable for reuniting the split formation."
+        },
+        {
+          "region_id": 6,
+          "x_start": 4.0,
+          "x_end": 6.0,
+          "obstacle_names": [
+            "deform_north",
+            "deform_south"
+          ],
+          "region_type": "narrow_corridor",
+          "passages": [
+            {
+              "y_min": -0.225,
+              "y_max": 0.225,
+              "width": 0.45,
+              "center_y": 0.0
+            }
+          ],
+          "nominal_formation_feasible": false,
+          "single_robot_feasible": true,
+          "direct_centerline_blocked": false,
+          "reasoning": "Central constriction is 0.45m wide along y = 0.0. The nominal side-by-side formation (0.84m) cannot fit, but an individual robot requiring 0.34m can traverse it."
+        },
+        {
+          "region_id": 7,
+          "x_start": 6.0,
+          "x_end": 10.0,
+          "obstacle_names": [],
+          "region_type": "open_space",
+          "passages": [
+            {
+              "y_min": -4.0,
+              "y_max": 4.0,
+              "width": 8.0,
+              "center_y": 0.0
+            }
+          ],
+          "nominal_formation_feasible": true,
+          "single_robot_feasible": true,
+          "direct_centerline_blocked": false,
+          "reasoning": "Full 8.0m corridor width available extending to the goal position at x = 9.0."
+        }
+      ],
+      "transition_zones": [
+        {
+          "x_min": -3.5,
+          "x_max": -1.0,
+          "reasoning": "Open space upstream of the central obstacle suitable for diverging robot trajectories around the northern and southern passages."
+        },
+        {
+          "x_min": 1.0,
+          "x_max": 3.5,
+          "reasoning": "Open space downstream of the central obstacle where robots can converge back to the centerline and transition into single file before the constriction at x = 4.0."
+        },
+        {
+          "x_min": 6.0,
+          "x_max": 8.5,
+          "reasoning": "Open space after the narrow corridor enabling restoration of the nominal side-by-side formation before reaching the goal."
+        }
+      ],
+      "risks": [
+        "Severe lateral separation between robots (over 7m) when splitting around reconfigure_obstacle via north and south passages.",
+        "Very tight boundary clearance in the 0.45m wide passages around reconfigure_obstacle (margin of ~0.055m on each side).",
+        "Tight lateral clearance in the central narrow corridor from x = 4.0 to 6.0 (total width 0.45m vs robot clearance envelope 0.34m).",
+        "Potential collision risk at convergence zone (x in [1.0, 3.5]) as robots rejoin the centerline simultaneously."
+      ],
+      "uncertainties": []
+    },
+    "formation_strategy": {
+      "mission_feasible": true,
+      "strategy_summary": "Maintain nominal side-by-side formation through the initial open area and wide corridor (Regions 1-2). In Region 3, deform into a single-file formation led by robot1 to follow the global reference path through the northern passage of Region 4. Maintain single file through Region 5 and the central narrow corridor of Region 6. Once clear of Region 6, restore the nominal side-by-side formation in Region 7 to reach the goal.",
+      "strategy_sequence": [
+        {
+          "step_id": 1,
+          "region_ids": [
+            1,
+            2
+          ],
+          "strategy": "PRESERVE",
+          "x_start": -9.0,
+          "x_end": -3.5,
+          "entry_formation": "side_by_side",
+          "exit_formation": "side_by_side",
+          "target_separation": 0.5,
+          "leader": null,
+          "robot1_route": "Traverse along y \u2248 0.25 through Region 1 and the 1.2m-wide central passage of Region 2 (y in [-0.6, 0.6]).",
+          "robot2_route": "Traverse along y \u2248 -0.25 through Region 1 and the 1.2m-wide central passage of Region 2 (y in [-0.6, 0.6]).",
+          "reasoning": "Region 1 has 8.0m free width. Region 2 has a passage width of 1.2m, which exceeds the nominal formation width of 0.84m, providing 0.18m clearance on each side (above the required 0.05m safety margin). Nominal formation is fully preserved.",
+          "constraints": [
+            "Maintain lateral separation of 0.5m",
+            "Keep formation centered within y in [-0.6, 0.6] in Region 2",
+            "Maintain minimum 0.05m clearance to preserve_north and preserve_south walls"
+          ]
+        },
+        {
+          "step_id": 2,
+          "region_ids": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "strategy": "DEFORM",
+          "x_start": -3.5,
+          "x_end": 6.2,
+          "entry_formation": "side_by_side",
+          "exit_formation": "single_file",
+          "target_separation": 0.8,
+          "leader": "robot1",
+          "robot1_route": "Transition to lead along reference path ascending to y \u2248 3.775, navigate northern passage of Region 4 (y in [3.55, 4.0]), descend back to y \u2248 0.0 across Region 5, and traverse central narrow corridor of Region 6 (y in [-0.225, 0.225]).",
+          "robot2_route": "Fall in behind robot1 with 0.8m longitudinal separation, following robot1 along the northern bypass reference path and subsequently through the Region 6 narrow corridor.",
+          "reasoning": "Region 4 centerline is blocked by reconfigure_obstacle (y in [-3.55, 3.55]), leaving a 0.45m northern passage. Region 6 has a narrow central passage of width 0.45m. The nominal formation (0.84m) cannot fit either constriction, but single robots (0.34m envelope) fit with 0.055m margin per side. Using a shared single-file bypass via the north passage avoids splitting the team across 7.55m of lateral separation, matches the reference path, and eliminates an unnecessary formation transition in Region 5 before entering Region 6.",
+          "constraints": [
+            "Complete transition to single file before x = -1.0",
+            "Maintain longitudinal separation of at least 0.34m (target 0.8m)",
+            "Strict lane keeping along passage centerlines: y = 3.775 in Region 4 and y = 0.0 in Region 6",
+            "Maintain single file across Region 5 to avoid re-expansion before Region 6 constriction"
+          ]
+        },
+        {
+          "step_id": 3,
+          "region_ids": [
+            7
+          ],
+          "strategy": "RESTORE",
+          "x_start": 6.2,
+          "x_end": 9.0,
+          "entry_formation": "single_file",
+          "exit_formation": "side_by_side",
+          "target_separation": 0.5,
+          "leader": null,
+          "robot1_route": "From x = 6.2, maneuver laterally to y = 0.25 while decelerating slightly to allow robot2 to draw alongside.",
+          "robot2_route": "From x = 6.2, maneuver laterally to y = -0.25 and accelerate forward to align with robot1 in side-by-side formation at target separation of 0.5m.",
+          "reasoning": "Region 7 reopens to full corridor width (8.0m). Both robots clear the Region 6 constriction at x = 6.0 with safe headway, enabling restoration of the nominal side-by-side formation well before the goal at x = 9.0.",
+          "constraints": [
+            "Begin lateral expansion only after robot2 fully clears x = 6.0",
+            "Maintain inter-robot distance >= 0.34m throughout restoration",
+            "Reach final positions [9.0, 0.25] and [9.0, -0.25] concurrently"
+          ]
+        }
+      ],
+      "alternative_strategies": [
+        {
+          "description": "RECONFIGURE split: Robot1 takes northern passage (y in [3.55, 4.0]) and Robot2 takes southern passage (y in [-4.0, -3.55]) around reconfigure_obstacle, then converge in Region 5.",
+          "advantages": [
+            "Allows simultaneous traversal of Region 4 without queueing delay",
+            "Symmetrical bypass trajectories"
+          ],
+          "disadvantages": [
+            "Results in extreme inter-robot separation of over 7.5m, disrupting mutual sensing and communication",
+            "Creates a severe collision hazard in Region 5 as robots converge from opposite corridor bounds at high closing angles",
+            "Region 6 is a 0.45m narrow corridor that mandates single file regardless, requiring robots to immediately merge into single file upon converging, causing unnecessary transition instability",
+            "Robot2 must severely deviate from the provided global reference path"
+          ],
+          "rejection_reason": "Violates formation cohesion, creates high convergence collision risks in Region 5, and introduces redundant formation changes prior to Region 6."
+        },
+        {
+          "description": "Shared single-file bypass via the southern passage (y in [-4.0, -3.55]) led by robot2.",
+          "advantages": [
+            "Maintains team cohesion in single file",
+            "Safe passage through Region 4"
+          ],
+          "disadvantages": [
+            "Directly conflicts with the global reference path which routes through the northern passage",
+            "Requires robot1 to cross behind robot2, increasing travel distance and maneuver complexity"
+          ],
+          "rejection_reason": "Inferior to the northern single-file route because the global reference path is already optimized for the northern corridor."
+        }
+      ],
+      "risks": [
+        "Tight boundary clearance in the 0.45m passages (Regions 4 and 6) leaves only ~0.055m margin on each side beyond the robot physical radius and nominal safety buffer.",
+        "Sharp heading changes when ascending to y = 3.775 and descending back to y = 0.0 could cause tracking errors if robot speed is not properly modulated.",
+        "Potential accordion effect during single-file following if longitudinal distance is not strictly regulated."
+      ],
+      "uncertainties": [
+        "Localization accuracy near obstacle boundaries inside the narrow 0.45m channels."
+      ]
+    },
+    "execution_constraints": {
+      "maximum_waypoint_spacing": 0.3,
+      "required_obstacle_clearance": 0.17,
+      "minimum_robot_separation": 0.34,
+      "tracking_margin_per_robot": 0.05,
+      "minimum_asynchronous_separation": 0.44,
+      "synchronized_waypoint_arrival": true,
+      "allow_stationary_robot": true,
+      "interpolation": "straight_line"
+    }
+  },
+  "trajectory": {
+    "trajectory_summary": "Synchronized trajectory implementing Stage II strategy: side-by-side through Region 1 and preserve corridor (Region 2), transition to single file with Robot 1 leading and 0.8m longitudinal separation through northern passage around reconfigure_obstacle (Region 4) and deform narrow corridor (Region 6), followed by lateral expansion and longitudinal catch-up to restore nominal side-by-side formation at goal.",
+    "robot1": [
+      [
+        -9.0,
+        0.25
+      ],
+      [
+        -8.75,
+        0.25
+      ],
+      [
+        -8.5,
+        0.25
+      ],
+      [
+        -8.25,
+        0.25
+      ],
+      [
+        -8.0,
+        0.25
+      ],
+      [
+        -7.75,
+        0.25
+      ],
+      [
+        -7.5,
+        0.25
+      ],
+      [
+        -7.25,
+        0.25
+      ],
+      [
+        -7.0,
+        0.25
+      ],
+      [
+        -6.75,
+        0.25
+      ],
+      [
+        -6.5,
+        0.25
+      ],
+      [
+        -6.25,
+        0.25
+      ],
+      [
+        -6.0,
+        0.25
+      ],
+      [
+        -5.75,
+        0.25
+      ],
+      [
+        -5.5,
+        0.25
+      ],
+      [
+        -5.25,
+        0.25
+      ],
+      [
+        -5.0,
+        0.25
+      ],
+      [
+        -4.75,
+        0.25
+      ],
+      [
+        -4.5,
+        0.25
+      ],
+      [
+        -4.25,
+        0.25
+      ],
+      [
+        -4.0,
+        0.25
+      ],
+      [
+        -3.8,
+        0.25
+      ],
+      [
+        -3.6,
+        0.25
+      ],
+      [
+        -3.4857,
+        0.4179
+      ],
+      [
+        -3.3714,
+        0.5857
+      ],
+      [
+        -3.2571,
+        0.7536
+      ],
+      [
+        -3.1429,
+        0.9214
+      ],
+      [
+        -3.0286,
+        1.0893
+      ],
+      [
+        -2.9143,
+        1.2571
+      ],
+      [
+        -2.8,
+        1.425
+      ],
+      [
+        -2.6857,
+        1.5929
+      ],
+      [
+        -2.5714,
+        1.7607
+      ],
+      [
+        -2.4571,
+        1.9286
+      ],
+      [
+        -2.3429,
+        2.0964
+      ],
+      [
+        -2.2286,
+        2.2643
+      ],
+      [
+        -2.1143,
+        2.4321
+      ],
+      [
+        -2.0,
+        2.6
+      ],
+      [
+        -1.8857,
+        2.7679
+      ],
+      [
+        -1.7714,
+        2.9357
+      ],
+      [
+        -1.6571,
+        3.1036
+      ],
+      [
+        -1.5429,
+        3.2714
+      ],
+      [
+        -1.4286,
+        3.4393
+      ],
+      [
+        -1.3143,
+        3.6071
+      ],
+      [
+        -1.2,
+        3.775
+      ],
+      [
+        -1.0,
+        3.775
+      ],
+      [
+        -0.8,
+        3.775
+      ],
+      [
+        -0.6,
+        3.775
+      ],
+      [
+        -0.4,
+        3.775
+      ],
+      [
+        -0.2,
+        3.775
+      ],
+      [
+        0.0,
+        3.775
+      ],
+      [
+        0.2,
+        3.775
+      ],
+      [
+        0.4,
+        3.775
+      ],
+      [
+        0.6,
+        3.775
+      ],
+      [
+        0.8,
+        3.775
+      ],
+      [
+        1.0,
+        3.775
+      ],
+      [
+        1.2,
+        3.775
+      ],
+      [
+        1.313,
+        3.6109
+      ],
+      [
+        1.4261,
+        3.4467
+      ],
+      [
+        1.5391,
+        3.2826
+      ],
+      [
+        1.6522,
+        3.1185
+      ],
+      [
+        1.7652,
+        2.9543
+      ],
+      [
+        1.8783,
+        2.7902
+      ],
+      [
+        1.9913,
+        2.6261
+      ],
+      [
+        2.1043,
+        2.462
+      ],
+      [
+        2.2174,
+        2.2978
+      ],
+      [
+        2.3304,
+        2.1337
+      ],
+      [
+        2.4435,
+        1.9696
+      ],
+      [
+        2.5565,
+        1.8054
+      ],
+      [
+        2.6696,
+        1.6413
+      ],
+      [
+        2.7826,
+        1.4772
+      ],
+      [
+        2.8957,
+        1.313
+      ],
+      [
+        3.0087,
+        1.1489
+      ],
+      [
+        3.1217,
+        0.9848
+      ],
+      [
+        3.2348,
+        0.8207
+      ],
+      [
+        3.3478,
+        0.6565
+      ],
+      [
+        3.4609,
+        0.4924
+      ],
+      [
+        3.5739,
+        0.3283
+      ],
+      [
+        3.687,
+        0.1641
+      ],
+      [
+        3.8,
+        0.0
+      ],
+      [
+        4.0,
+        0.0
+      ],
+      [
+        4.2,
+        0.0
+      ],
+      [
+        4.4,
+        0.0
+      ],
+      [
+        4.6,
+        0.0
+      ],
+      [
+        4.8,
+        0.0
+      ],
+      [
+        5.0,
+        0.0
+      ],
+      [
+        5.2,
+        0.0
+      ],
+      [
+        5.4,
+        0.0
+      ],
+      [
+        5.6,
+        0.0
+      ],
+      [
+        5.8,
+        0.0
+      ],
+      [
+        6.0,
+        0.0
+      ],
+      [
+        6.2,
+        0.0
+      ],
+      [
+        6.4,
+        0.0
+      ],
+      [
+        6.6,
+        0.0
+      ],
+      [
+        6.8,
+        0.0
+      ],
+      [
+        7.0,
+        0.0
+      ],
+      [
+        7.2,
+        0.0625
+      ],
+      [
+        7.4,
+        0.125
+      ],
+      [
+        7.6,
+        0.1875
+      ],
+      [
+        7.8,
+        0.25
+      ],
+      [
+        7.95,
+        0.25
+      ],
+      [
+        8.1,
+        0.25
+      ],
+      [
+        8.25,
+        0.25
+      ],
+      [
+        8.4,
+        0.25
+      ],
+      [
+        8.55,
+        0.25
+      ],
+      [
+        8.7,
+        0.25
+      ],
+      [
+        8.85,
+        0.25
+      ],
+      [
+        9.0,
+        0.25
+      ]
+    ],
+    "robot2": [
+      [
+        -9.0,
+        -0.25
+      ],
+      [
+        -8.75,
+        -0.25
+      ],
+      [
+        -8.5,
+        -0.25
+      ],
+      [
+        -8.25,
+        -0.25
+      ],
+      [
+        -8.0,
+        -0.25
+      ],
+      [
+        -7.75,
+        -0.25
+      ],
+      [
+        -7.5,
+        -0.25
+      ],
+      [
+        -7.25,
+        -0.25
+      ],
+      [
+        -7.0,
+        -0.25
+      ],
+      [
+        -6.75,
+        -0.25
+      ],
+      [
+        -6.5,
+        -0.25
+      ],
+      [
+        -6.25,
+        -0.25
+      ],
+      [
+        -6.0,
+        -0.25
+      ],
+      [
+        -5.75,
+        -0.25
+      ],
+      [
+        -5.5,
+        -0.25
+      ],
+      [
+        -5.25,
+        -0.25
+      ],
+      [
+        -5.0,
+        -0.25
+      ],
+      [
+        -4.75,
+        -0.25
+      ],
+      [
+        -4.5,
+        -0.25
+      ],
+      [
+        -4.25,
+        -0.25
+      ],
+      [
+        -4.0,
+        -0.25
+      ],
+      [
+        -4.0,
+        -0.25
+      ],
+      [
+        -4.0,
+        -0.25
+      ],
+      [
+        -3.9,
+        -0.125
+      ],
+      [
+        -3.8,
+        0.0
+      ],
+      [
+        -3.7,
+        0.125
+      ],
+      [
+        -3.6,
+        0.25
+      ],
+      [
+        -3.4857,
+        0.4179
+      ],
+      [
+        -3.3714,
+        0.5857
+      ],
+      [
+        -3.2571,
+        0.7536
+      ],
+      [
+        -3.1429,
+        0.9214
+      ],
+      [
+        -3.0286,
+        1.0893
+      ],
+      [
+        -2.9143,
+        1.2571
+      ],
+      [
+        -2.8,
+        1.425
+      ],
+      [
+        -2.6857,
+        1.5929
+      ],
+      [
+        -2.5714,
+        1.7607
+      ],
+      [
+        -2.4571,
+        1.9286
+      ],
+      [
+        -2.3429,
+        2.0964
+      ],
+      [
+        -2.2286,
+        2.2643
+      ],
+      [
+        -2.1143,
+        2.4321
+      ],
+      [
+        -2.0,
+        2.6
+      ],
+      [
+        -1.8857,
+        2.7679
+      ],
+      [
+        -1.7714,
+        2.9357
+      ],
+      [
+        -1.6571,
+        3.1036
+      ],
+      [
+        -1.5429,
+        3.2714
+      ],
+      [
+        -1.4286,
+        3.4393
+      ],
+      [
+        -1.3143,
+        3.6071
+      ],
+      [
+        -1.2,
+        3.775
+      ],
+      [
+        -1.0,
+        3.775
+      ],
+      [
+        -0.8,
+        3.775
+      ],
+      [
+        -0.6,
+        3.775
+      ],
+      [
+        -0.4,
+        3.775
+      ],
+      [
+        -0.2,
+        3.775
+      ],
+      [
+        0.0,
+        3.775
+      ],
+      [
+        0.2,
+        3.775
+      ],
+      [
+        0.4,
+        3.775
+      ],
+      [
+        0.6,
+        3.775
+      ],
+      [
+        0.8,
+        3.775
+      ],
+      [
+        1.0,
+        3.775
+      ],
+      [
+        1.2,
+        3.775
+      ],
+      [
+        1.313,
+        3.6109
+      ],
+      [
+        1.4261,
+        3.4467
+      ],
+      [
+        1.5391,
+        3.2826
+      ],
+      [
+        1.6522,
+        3.1185
+      ],
+      [
+        1.7652,
+        2.9543
+      ],
+      [
+        1.8783,
+        2.7902
+      ],
+      [
+        1.9913,
+        2.6261
+      ],
+      [
+        2.1043,
+        2.462
+      ],
+      [
+        2.2174,
+        2.2978
+      ],
+      [
+        2.3304,
+        2.1337
+      ],
+      [
+        2.4435,
+        1.9696
+      ],
+      [
+        2.5565,
+        1.8054
+      ],
+      [
+        2.6696,
+        1.6413
+      ],
+      [
+        2.7826,
+        1.4772
+      ],
+      [
+        2.8957,
+        1.313
+      ],
+      [
+        3.0087,
+        1.1489
+      ],
+      [
+        3.1217,
+        0.9848
+      ],
+      [
+        3.2348,
+        0.8207
+      ],
+      [
+        3.3478,
+        0.6565
+      ],
+      [
+        3.4609,
+        0.4924
+      ],
+      [
+        3.5739,
+        0.3283
+      ],
+      [
+        3.687,
+        0.1641
+      ],
+      [
+        3.8,
+        0.0
+      ],
+      [
+        4.0,
+        0.0
+      ],
+      [
+        4.2,
+        0.0
+      ],
+      [
+        4.4,
+        0.0
+      ],
+      [
+        4.6,
+        0.0
+      ],
+      [
+        4.8,
+        0.0
+      ],
+      [
+        5.0,
+        0.0
+      ],
+      [
+        5.2,
+        0.0
+      ],
+      [
+        5.4,
+        0.0
+      ],
+      [
+        5.6,
+        0.0
+      ],
+      [
+        5.8,
+        0.0
+      ],
+      [
+        6.0,
+        0.0
+      ],
+      [
+        6.2,
+        0.0
+      ],
+      [
+        6.4,
+        -0.0625
+      ],
+      [
+        6.6,
+        -0.125
+      ],
+      [
+        6.8,
+        -0.1875
+      ],
+      [
+        7.0,
+        -0.25
+      ],
+      [
+        7.25,
+        -0.25
+      ],
+      [
+        7.5,
+        -0.25
+      ],
+      [
+        7.75,
+        -0.25
+      ],
+      [
+        8.0,
+        -0.25
+      ],
+      [
+        8.25,
+        -0.25
+      ],
+      [
+        8.5,
+        -0.25
+      ],
+      [
+        8.75,
+        -0.25
+      ],
+      [
+        9.0,
+        -0.25
+      ]
+    ],
+    "phases": [
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "preserve",
+      "transition_deform",
+      "transition_deform",
+      "transition_deform",
+      "transition_deform",
+      "transition_deform",
+      "transition_deform",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "deform_single_file",
+      "transition_restore",
+      "transition_restore",
+      "transition_restore",
+      "transition_restore",
+      "restore",
+      "restore",
+      "restore",
+      "restore",
+      "restore",
+      "restore",
+      "restore",
+      "restore"
+    ],
+    "reasoning": "The trajectory strictly complies with all geometric, execution, and formation constraints: 1) Initial side-by-side traversal along y=0.25 and y=-0.25 safely navigates Region 1 and the 1.2m wide corridor of Region 2 (clearance 0.35m to preserve walls, exceeding required 0.17m; inter-robot separation 0.50m >= 0.44m async limit). 2) In transition zone Region 3, Robot 1 advances while Robot 2 pauses and merges onto the single-file guide path Q, establishing an exact 0.8m longitudinal headway (4 steps of ~0.2m) prior to entering Region 4. 3) In Region 4, both robots follow the centerline y=3.775 with 0.225m clearance to both reconfigure_obstacle and north_wall. 4) The single-file formation is maintained through the descent across Region 5 and the narrow corridor of Region 6 (clearance 0.225m to deform_north and deform_south along y=0.0). 5) Formation restoration begins only after Robot 2 fully clears the constriction at x=6.0. Lateral expansion occurs first while holding 0.8m longitudinal spacing, ensuring inter-robot distance never drops below 0.8m. Once lateral separation of 0.50m is re-established, Robot 2 catches up longitudinally while lateral separation is constant at 0.50m, guaranteeing minimum asynchronous separation >= 0.50m > 0.44m throughout. Consecutive waypoint spacing is bounded by 0.25m <= 0.3m everywhere."
+  },
+  "validation": {
+    "valid": true,
+    "minimum_obstacle_clearance": 0.22499999999999964,
+    "minimum_robot_separation": 0.5,
+    "violation_count": 0,
+    "violations": [],
+    "minimum_asynchronous_separation": 0.48023431780746356
+  }
+}

@@ -1,0 +1,1 @@
+time,waypoint_index,robot1_x,robot1_y,robot1_yaw,robot2_x,robot2_y,robot2_yaw,centroid_x,centroid_y,separation,desired_separation,separation_error,formation_error,robot1_goal_error,robot2_goal_error

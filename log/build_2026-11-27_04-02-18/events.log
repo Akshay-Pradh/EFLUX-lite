@@ -1,0 +1,149 @@
+[0.000000] (-) TimerEvent: {}
+[0.019345] (eflux_ros2) JobQueued: {'identifier': 'eflux_ros2', 'dependencies': OrderedDict()}
+[0.019615] (eflux_ros2) JobStarted: {'identifier': 'eflux_ros2'}
+[0.121713] (-) TimerEvent: {}
+[0.225842] (-) TimerEvent: {}
+[0.338628] (-) TimerEvent: {}
+[0.447611] (-) TimerEvent: {}
+[0.551289] (-) TimerEvent: {}
+[0.655181] (-) TimerEvent: {}
+[0.764744] (-) TimerEvent: {}
+[0.885659] (-) TimerEvent: {}
+[0.989558] (-) TimerEvent: {}
+[1.092307] (-) TimerEvent: {}
+[1.194176] (-) TimerEvent: {}
+[1.321714] (-) TimerEvent: {}
+[1.455162] (-) TimerEvent: {}
+[1.560941] (-) TimerEvent: {}
+[1.668616] (-) TimerEvent: {}
+[1.811454] (-) TimerEvent: {}
+[1.918157] (-) TimerEvent: {}
+[2.021212] (-) TimerEvent: {}
+[2.166849] (-) TimerEvent: {}
+[2.276280] (-) TimerEvent: {}
+[2.388526] (-) TimerEvent: {}
+[2.492180] (-) TimerEvent: {}
+[2.592807] (-) TimerEvent: {}
+[2.695213] (-) TimerEvent: {}
+[2.799498] (-) TimerEvent: {}
+[2.934521] (-) TimerEvent: {}
+[3.042036] (-) TimerEvent: {}
+[3.178545] (-) TimerEvent: {}
+[3.321167] (-) TimerEvent: {}
+[3.424419] (-) TimerEvent: {}
+[3.548392] (-) TimerEvent: {}
+[3.663478] (-) TimerEvent: {}
+[3.765275] (-) TimerEvent: {}
+[3.868287] (-) TimerEvent: {}
+[4.008237] (-) TimerEvent: {}
+[4.137672] (-) TimerEvent: {}
+[4.242461] (-) TimerEvent: {}
+[4.348673] (-) TimerEvent: {}
+[4.469547] (-) TimerEvent: {}
+[4.590582] (-) TimerEvent: {}
+[4.698485] (-) TimerEvent: {}
+[4.802489] (-) TimerEvent: {}
+[4.904313] (-) TimerEvent: {}
+[5.028807] (-) TimerEvent: {}
+[5.130023] (-) TimerEvent: {}
+[5.231527] (-) TimerEvent: {}
+[5.337091] (-) TimerEvent: {}
+[5.443156] (-) TimerEvent: {}
+[5.553650] (-) TimerEvent: {}
+[5.655821] (-) TimerEvent: {}
+[5.757152] (-) TimerEvent: {}
+[5.865220] (-) TimerEvent: {}
+[5.966421] (-) TimerEvent: {}
+[6.068484] (-) TimerEvent: {}
+[6.169230] (-) TimerEvent: {}
+[6.273892] (-) TimerEvent: {}
+[6.379693] (-) TimerEvent: {}
+[6.495373] (-) TimerEvent: {}
+[6.606607] (-) TimerEvent: {}
+[6.753744] (-) TimerEvent: {}
+[6.870040] (-) TimerEvent: {}
+[6.975662] (-) TimerEvent: {}
+[7.095336] (-) TimerEvent: {}
+[7.363429] (-) TimerEvent: {}
+[7.543896] (-) TimerEvent: {}
+[7.652643] (-) TimerEvent: {}
+[7.762787] (-) TimerEvent: {}
+[7.864096] (-) TimerEvent: {}
+[8.031011] (-) TimerEvent: {}
+[8.145370] (-) TimerEvent: {}
+[8.279596] (-) TimerEvent: {}
+[8.382252] (-) TimerEvent: {}
+[8.499438] (-) TimerEvent: {}
+[8.601608] (-) TimerEvent: {}
+[8.716084] (-) TimerEvent: {}
+[8.819105] (-) TimerEvent: {}
+[8.932210] (-) TimerEvent: {}
+[9.040326] (-) TimerEvent: {}
+[9.143171] (-) TimerEvent: {}
+[9.264477] (-) TimerEvent: {}
+[9.413261] (-) TimerEvent: {}
+[9.520401] (-) TimerEvent: {}
+[9.628963] (-) TimerEvent: {}
+[9.693313] (eflux_ros2) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'develop', '--editable', '--build-directory', '/home/vboxuser/eflux_ws/build/eflux_ros2/build', '--no-deps', 'symlink_data'], 'cwd': '/home/vboxuser/eflux_ws/build/eflux_ros2', 'env': {'LESSOPEN': '| /usr/bin/lesspipe %s', 'GZ_SIM_RESOURCE_PATH': '/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models:/opt/ros/jazzy/share', 'USER': 'vboxuser', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'XDG_SESSION_TYPE': 'wayland', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/home/vboxuser/turtlebot3_ws/install/turtlebot3_msgs/lib:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces/lib:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk/lib:/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/vboxuser', 'OLDPWD': '/home/vboxuser/eflux_ws/src/eflux_ros2', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'SYSTEMD_EXEC_PID': '2356', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'COLCON_PREFIX_PATH': '/home/vboxuser/eflux_ws/install:/home/vboxuser/turtlebot3_ws/install', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'vboxuser', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'vboxuser', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/Ubuntu2404:@/tmp/.ICE-unix/2317,unix/Ubuntu2404:/tmp/.ICE-unix/2317', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/73a30fdd_47ea_4494_9a76_34fbdd0ae859', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.IDEOZ3', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'GNOME_TERMINAL_SERVICE': ':1.104', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'ROS_DOMAIN_ID': '30', 'AMENT_PREFIX_PATH': '/home/vboxuser/eflux_ws/install/eflux_ros2:/home/vboxuser/turtlebot3_ws/install/turtlebot3:/home/vboxuser/turtlebot3_ws/install/turtlebot3_teleop:/home/vboxuser/turtlebot3_ws/install/turtlebot3_simulations:/home/vboxuser/turtlebot3_ws/install/turtlebot3_bringup:/home/vboxuser/turtlebot3_ws/install/turtlebot3_node:/home/vboxuser/turtlebot3_ws/install/turtlebot3_navigation2:/home/vboxuser/turtlebot3_ws/install/turtlebot3_fake_node:/home/vboxuser/turtlebot3_ws/install/turtlebot3_example:/home/vboxuser/turtlebot3_ws/install/turtlebot3_msgs:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo:/home/vboxuser/turtlebot3_ws/install/turtlebot3_description:/home/vboxuser/turtlebot3_ws/install/turtlebot3_cartographer:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk_examples:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/vboxuser/eflux_ws/build/eflux_ros2', 'TURTLEBOT3_MODEL': 'burger', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/vboxuser/eflux_ws/build/eflux_ros2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages:/home/vboxuser/eflux_ws/build/eflux_ros2:/home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages:/home/vboxuser/turtlebot3_ws/build/turtlebot3_teleop:/home/vboxuser/turtlebot3_ws/install/turtlebot3_teleop/lib/python3.12/site-packages:/home/vboxuser/turtlebot3_ws/build/turtlebot3_example:/home/vboxuser/turtlebot3_ws/install/turtlebot3_example/lib/python3.12/site-packages:/home/vboxuser/turtlebot3_ws/install/turtlebot3_msgs/lib/python3.12/site-packages:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces/lib/python3.12/site-packages:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/home/vboxuser/turtlebot3_ws/install/turtlebot3:/home/vboxuser/turtlebot3_ws/install/turtlebot3_simulations:/home/vboxuser/turtlebot3_ws/install/turtlebot3_bringup:/home/vboxuser/turtlebot3_ws/install/turtlebot3_node:/home/vboxuser/turtlebot3_ws/install/turtlebot3_navigation2:/home/vboxuser/turtlebot3_ws/install/turtlebot3_fake_node:/home/vboxuser/turtlebot3_ws/install/turtlebot3_msgs:/home/vboxuser/turtlebot3_ws/install/turtlebot3_gazebo:/home/vboxuser/turtlebot3_ws/install/turtlebot3_description:/home/vboxuser/turtlebot3_ws/install/turtlebot3_cartographer:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk_examples:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/vboxuser/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}, 'shell': False}
+[9.737047] (-) TimerEvent: {}
+[9.840712] (-) TimerEvent: {}
+[9.942035] (-) TimerEvent: {}
+[10.043157] (-) TimerEvent: {}
+[10.162172] (-) TimerEvent: {}
+[10.263444] (-) TimerEvent: {}
+[10.386307] (-) TimerEvent: {}
+[10.487245] (-) TimerEvent: {}
+[10.622474] (-) TimerEvent: {}
+[10.723129] (-) TimerEvent: {}
+[10.824570] (-) TimerEvent: {}
+[10.926668] (-) TimerEvent: {}
+[11.033597] (-) TimerEvent: {}
+[11.135038] (-) TimerEvent: {}
+[11.241023] (-) TimerEvent: {}
+[11.343267] (-) TimerEvent: {}
+[11.461200] (-) TimerEvent: {}
+[11.562628] (-) TimerEvent: {}
+[11.685640] (-) TimerEvent: {}
+[11.731859] (eflux_ros2) StdoutLine: {'line': b'running develop\n'}
+[11.817970] (-) TimerEvent: {}
+[11.919227] (-) TimerEvent: {}
+[12.024823] (-) TimerEvent: {}
+[12.151467] (-) TimerEvent: {}
+[12.265290] (-) TimerEvent: {}
+[12.366099] (-) TimerEvent: {}
+[12.467026] (-) TimerEvent: {}
+[12.576254] (-) TimerEvent: {}
+[12.677302] (-) TimerEvent: {}
+[12.782431] (-) TimerEvent: {}
+[12.885898] (-) TimerEvent: {}
+[12.989861] (-) TimerEvent: {}
+[13.092242] (-) TimerEvent: {}
+[13.194380] (eflux_ros2) StdoutLine: {'line': b'running egg_info\n'}
+[13.195088] (-) TimerEvent: {}
+[13.296373] (-) TimerEvent: {}
+[13.354175] (eflux_ros2) StdoutLine: {'line': b'writing eflux_ros2.egg-info/PKG-INFO\n'}
+[13.354545] (eflux_ros2) StdoutLine: {'line': b'writing dependency_links to eflux_ros2.egg-info/dependency_links.txt\n'}
+[13.355122] (eflux_ros2) StdoutLine: {'line': b'writing entry points to eflux_ros2.egg-info/entry_points.txt\n'}
+[13.355305] (eflux_ros2) StdoutLine: {'line': b'writing requirements to eflux_ros2.egg-info/requires.txt\n'}
+[13.356627] (eflux_ros2) StdoutLine: {'line': b'writing top-level names to eflux_ros2.egg-info/top_level.txt\n'}
+[13.397223] (-) TimerEvent: {}
+[13.562821] (eflux_ros2) StdoutLine: {'line': b"reading manifest file 'eflux_ros2.egg-info/SOURCES.txt'\n"}
+[13.564265] (-) TimerEvent: {}
+[13.572615] (eflux_ros2) StdoutLine: {'line': b"writing manifest file 'eflux_ros2.egg-info/SOURCES.txt'\n"}
+[13.669046] (-) TimerEvent: {}
+[13.676448] (eflux_ros2) StdoutLine: {'line': b'running build_ext\n'}
+[13.708260] (eflux_ros2) StdoutLine: {'line': b'Creating /home/vboxuser/eflux_ws/install/eflux_ros2/lib/python3.12/site-packages/eflux-ros2.egg-link (link to .)\n'}
+[13.708592] (eflux_ros2) StdoutLine: {'line': b'Installing formation_coordinator script to /home/vboxuser/eflux_ws/install/eflux_ros2/lib/eflux_ros2\n'}
+[13.708736] (eflux_ros2) StdoutLine: {'line': b'Installing waypoint_controller script to /home/vboxuser/eflux_ws/install/eflux_ros2/lib/eflux_ros2\n'}
+[13.708861] (eflux_ros2) StdoutLine: {'line': b'\n'}
+[13.708984] (eflux_ros2) StdoutLine: {'line': b'Installed /home/vboxuser/eflux_ws/build/eflux_ros2\n'}
+[13.709105] (eflux_ros2) StdoutLine: {'line': b'running symlink_data\n'}
+[13.709276] (eflux_ros2) StdoutLine: {'line': b'symbolically linking /home/vboxuser/eflux_ws/build/eflux_ros2/launch/two_robot_swapped.launch.py -> /home/vboxuser/eflux_ws/install/eflux_ros2/share/eflux_ros2/launch\n'}
+[13.709428] (eflux_ros2) StdoutLine: {'line': b'symbolically linking /home/vboxuser/eflux_ws/build/eflux_ros2/worlds/swapped.sdf -> /home/vboxuser/eflux_ws/install/eflux_ros2/share/eflux_ros2/worlds\n'}
+[13.772083] (-) TimerEvent: {}
+[13.872914] (-) TimerEvent: {}
+[13.958539] (eflux_ros2) CommandEnded: {'returncode': 0}
+[13.973675] (-) TimerEvent: {}
+[14.075502] (-) TimerEvent: {}
+[14.154829] (eflux_ros2) JobEnded: {'identifier': 'eflux_ros2', 'rc': 0}
+[14.159391] (-) EventReactorShutdown: {}
