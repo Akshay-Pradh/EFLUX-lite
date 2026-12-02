@@ -3,6 +3,8 @@
 ## Overview
 A simplified ROS 2 implementation of [EFLUX](https://arxiv.org/abs/2607.12050) (Zhang et al., 2026), where an LLM decides how a robot formation should adapt to clutter. Two TurtleBot3 Burgers start side by side in a 20 × 8 m Gazebo world and must pass a 1.2 m corridor (**Preserve**), a central obstacle with 0.45 m passages on each side (**Reconfigure**: split and regroup), and a 0.45 m corridor (**Deform**: single file).
 
+https://github.com/user-attachments/assets/bcea12ce-63ad-47c7-8c9d-0ccb523eb422
+
 Planning runs offline:
 1. **Geometric grounding:** parse the SDF world into an occupancy grid, clearance field, and corridor cross-sections
 2. **A\*:** clearance-weighted path for the team's centroid
