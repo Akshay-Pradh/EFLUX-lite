@@ -45,7 +45,7 @@ Set up the planner's Python environment and API key:
 cd ~/eflux_ws
 python3 -m venv --system-site-packages .venv && source .venv/bin/activate
 pip install google-genai python-dotenv
-printf "GEMINI_API_KEY=YOUR_KEY\nGEMINI_MODEL=gemini-3.8-flash\n" > src/eflux_ros2/.env
+printf "GEMINI_API_KEY=YOUR_KEY\nGEMINI_MODEL=gemini-3.7-flash\n" > src/eflux_ros2/.env
 python3 src/eflux_ros2/scripts/test_gemini.py   # prints JSON on success
 ```
 `.env` is gitignored. Never commit your key.
